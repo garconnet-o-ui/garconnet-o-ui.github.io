@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.url != "/" %}{{ page.title }} | {% endif %}{{ site.prenom }} {{ site.nom }}</title>
+  <meta name="description" content="{{ page.description | default: site.description }}">
+  <link rel="stylesheet" href="{{ 'assets/style.css' | relative_url }}">
+</head>
+<body>
+  <header class="entete">
+    <div class="conteneur barre">
+      <a class="nom-site" href="{{ 'index.html' | relative_url }}">{{ site.prenom }} {{ site.nom }}</a>
+      <nav class="menu">
+        {% assign actuelle = page.url | remove_first: "/" %}
+        {% if actuelle == "" %}{% assign actuelle = "index.html" %}{% endif %}
+        {% for item in site.menu %}
+          <a href="{{ item.lien | relative_url }}"{% if item.lien == actuelle %} class="actif" aria-current="page"{% endif %}>{{ item.titre }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="conteneur contenu">
+    {% if page.layout != "accueil" %}<h1>{{ page.title }}</h1>{% endif %}
+    {{ content }}
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur">
+      {{ site.prenom }} {{ site.nom }}{% if site.laboratoire != "" %} · {{ site.laboratoire }}{% endif %}{% if site.universite != "" %} · {{ site.universite }}{% endif %}
+      <br>Last updated: {{ site.time | date: "%m/%d/%Y" }}
+    </div>
+  </footer>
+</body>
+</html>
