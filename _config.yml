@@ -55,7 +55,7 @@ lang: en
 
 # GitHub Pages site address.
 # With a domain name (e.g. www.my-domain.com): baseurl: "" and url: "https://www.my-domain.com"
-url: "https://garconnet-o.github.io"
+url: "https://garconnet-o-ui.github.io"
 baseurl: ""
 
 markdown: kramdown
