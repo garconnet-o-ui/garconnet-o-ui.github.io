@@ -1,6 +1,6 @@
 # oliv_website
 
-Site personnel publié avec GitHub Pages : https://garconnet-o.github.io/
+Site personnel publié avec GitHub Pages : https://garconnet-o-ui.github.io/
 
 Tout se modifie directement sur github.com, sans rien installer.
 
