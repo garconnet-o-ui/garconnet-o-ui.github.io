@@ -1,0 +1,145 @@
+/* =====================================================================
+   CHARTE GRAPHIQUE : tout se règle dans ce bloc
+   ===================================================================== */
+
+/* 1. POLICES
+   Elles viennent de Google Fonts (fonts.google.com).
+   Pour en changer : choisir une police sur le site, copier son nom
+   dans l'adresse ci-dessous ET dans les variables --police-... plus bas. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+
+:root {
+  --police-titres: "Space Grotesk", system-ui, sans-serif;   /* nom, titres */
+  --police-texte:  "Inter", system-ui, sans-serif;           /* texte courant */
+  --police-mono:   "JetBrains Mono", ui-monospace, monospace; /* petits détails (menu, étiquettes) */
+
+  /* 2. COULEURS (codes couleur à choisir sur https://htmlcolorcodes.com/fr/) */
+  --couleur-principale: #4338ca;  /* indigo : liens, menu, titres de section */
+  --couleur-accent:     #f2613f;  /* corail : petites touches (puces, symboles) */
+  --couleur-claire:     #eef0fb;  /* fond très léger de la couleur principale */
+  --encre:              #14142b;  /* titres */
+  --texte:              #3d3d4e;  /* texte courant */
+  --discret:            #75758a;  /* texte secondaire */
+  --fond:               #fafaf8;  /* fond de page */
+  --carte:              #ffffff;  /* fond des blocs */
+  --bordure:            #e6e6ec;  /* traits fins */
+}
+
+/* =====================================================================
+   MISE EN PAGE (pas besoin d'y toucher)
+   ===================================================================== */
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--police-texte);
+  font-size: 16.5px;
+  line-height: 1.7;
+  color: var(--texte);
+  background: var(--fond);
+  -webkit-font-smoothing: antialiased;
+}
+
+.conteneur { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+
+a { color: var(--couleur-principale); text-decoration: none; background-image: linear-gradient(currentColor, currentColor); background-size: 0 1px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size .2s, color .15s; }
+a:hover { background-size: 100% 1px; }
+
+/* ---------- En-tête ---------- */
+.entete {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(250, 250, 248, 0.82);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--bordure);
+}
+.barre { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; flex-wrap: wrap; }
+.nom-site { font-family: var(--police-titres); font-weight: 600; font-size: 1.1em; color: var(--encre); letter-spacing: -0.01em; background: none; }
+.nom-site::before { content: "∑"; color: var(--couleur-accent); margin-right: 8px; }
+
+.menu { display: flex; flex-wrap: wrap; gap: 2px; font-family: var(--police-mono); font-size: 0.78em; }
+.menu a { color: var(--discret); padding: 6px 12px; border-radius: 8px; background: none; }
+.menu a:hover { color: var(--encre); background: var(--couleur-claire); }
+.menu a.actif { color: var(--couleur-principale); background: var(--couleur-claire); }
+
+/* ---------- Contenu ---------- */
+.contenu { padding-top: 56px; padding-bottom: 80px; }
+
+h1, h2, h3 { font-family: var(--police-titres); color: var(--encre); line-height: 1.2; letter-spacing: -0.02em; font-weight: 600; }
+h1 { font-size: 2.5em; margin: 0 0 0.8em; }
+h2 {
+  font-size: 1.35em; margin: 2.6em 0 1em; padding-top: 1.2em;
+  border-top: 1px solid var(--bordure);
+}
+h2::before {
+  content: "§"; color: var(--couleur-principale);
+  font-family: var(--police-mono); font-weight: 400; margin-right: 10px;
+}
+h3 { font-size: 1.08em; margin: 1.8em 0 0.4em; }
+
+ul { padding-left: 0; list-style: none; }
+li { position: relative; padding-left: 20px; margin-bottom: 0.7em; }
+li::before { content: ""; position: absolute; left: 2px; top: 0.72em; width: 6px; height: 6px; border-radius: 50%; background: var(--couleur-accent); }
+
+strong { color: var(--encre); font-weight: 600; }
+
+/* Tableaux (parcours, enseignement) */
+table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 0.95em; }
+th, td { padding: 12px 14px 12px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--bordure); }
+th { font-family: var(--police-mono); font-size: 0.72em; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--discret); border-bottom-color: var(--encre); }
+td:first-child { font-family: var(--police-mono); font-size: 0.85em; color: var(--couleur-principale); white-space: nowrap; padding-top: 14px; }
+
+/* Encadré (lignes qui commencent par ">") */
+blockquote { margin: 1.5em 0; padding: 14px 20px; background: var(--couleur-claire); border-radius: 10px; color: var(--encre); }
+blockquote p { margin: 0; }
+
+code { font-family: var(--police-mono); font-size: 0.9em; background: var(--couleur-claire); padding: 2px 6px; border-radius: 6px; }
+
+/* ---------- Carte d'accueil ---------- */
+.carte {
+  position: relative; overflow: hidden;
+  display: flex; gap: 44px; align-items: center;
+  padding: 44px; margin-bottom: 16px;
+  background-color: var(--carte);
+  background-image:
+    linear-gradient(var(--couleur-claire) 1px, transparent 1px),
+    linear-gradient(90deg, var(--couleur-claire) 1px, transparent 1px);
+  background-size: 28px 28px;
+  border: 1px solid var(--bordure); border-radius: 20px;
+}
+.carte::after {
+  content: "∫"; position: absolute; right: 32px; bottom: -48px;
+  font-family: var(--police-titres); font-size: 240px; line-height: 1;
+  color: var(--couleur-principale); opacity: 0.06; pointer-events: none;
+}
+.photo { width: 180px; height: 180px; object-fit: cover; border-radius: 50%; flex-shrink: 0; border: 5px solid var(--carte); box-shadow: 0 0 0 1px var(--bordure), 0 16px 40px rgba(20, 20, 43, 0.12); background: var(--fond); }
+.identite { position: relative; z-index: 1; }
+.identite h1 { margin: 0 0 4px; font-size: 2.6em; }
+.surtitre { font-family: var(--police-mono); font-size: 0.75em; text-transform: uppercase; letter-spacing: 0.1em; color: var(--couleur-accent); margin: 0 0 10px; }
+.discipline { margin: 0 0 20px; color: var(--discret); font-size: 1.05em; }
+
+.infos { display: grid; grid-template-columns: auto 1fr; gap: 4px 18px; margin: 0 0 22px; font-size: 0.95em; }
+.infos dt { font-family: var(--police-mono); font-size: 0.75em; text-transform: uppercase; letter-spacing: 0.08em; color: var(--discret); padding-top: 0.3em; }
+.infos dd { margin: 0; color: var(--encre); }
+
+.liens { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.liens a { font-family: var(--police-mono); font-size: 0.75em; padding: 6px 14px; border: 1px solid var(--bordure); border-radius: 8px; background: var(--carte); color: var(--encre); transition: border-color .15s, color .15s; }
+.liens a:hover { border-color: var(--couleur-principale); color: var(--couleur-principale); }
+.lien-cv { margin-bottom: 10px; }
+.lien-cv a { background: var(--couleur-principale); border-color: var(--couleur-principale); color: #fff; font-weight: 600; }
+.lien-cv a:hover { background: var(--encre); border-color: var(--encre); color: #fff; }
+
+/* ---------- Pied de page ---------- */
+.pied { border-top: 1px solid var(--bordure); color: var(--discret); font-family: var(--police-mono); font-size: 0.72em; padding: 28px 0 44px; text-align: center; line-height: 2; }
+
+/* ---------- Téléphone ---------- */
+@media (max-width: 680px) {
+  .barre { padding-top: 10px; padding-bottom: 10px; }
+  .carte { flex-direction: column; text-align: center; padding: 32px 20px; gap: 22px; }
+  .infos { text-align: left; }
+  .liens { justify-content: center; }
+  .identite h1, h1 { font-size: 2em; }
+  td:first-child { white-space: normal; }
+}
